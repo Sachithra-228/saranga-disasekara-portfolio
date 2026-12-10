@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saranga Disasekara — The Saranga Sessions</title>
+  <meta name="description" content="Saranga Disasekara: Sri Lankan actor, singer and presenter. Films, television, music and photos.">
+  <meta name="theme-color" content="#15110f">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+  <!-- ============ LOADER: drop the needle ============ -->
+  <div id="loader" role="status" aria-label="Loading">
+    <div class="deck">
+      <div class="disc spin"><span class="label">SD</span></div>
+      <div class="arm"><i></i></div>
+    </div>
+    <p class="load-text">Dropping the needle <b><span id="pct">0</span>%</b></p>
+    <button type="button" id="skip">Skip</button>
+  </div>
+
+  <header class="top">
+    <a class="logo" href="#home">SARANGA<span>●</span></a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="#notes">Story</a>
+      <a href="#crate">Films</a>
+      <a href="#dial">Television</a>
+      <a href="#singles">Music</a>
+      <a href="#wall">Photos</a>
+      <a href="#book">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <h1 aria-label="Saranga Disasekara"><span>Saranga</span><span class="outline">Disasekara</span></h1>
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="kicker">Actor · Singer · Presenter</p>
+          <p class="lede">Born to a singer and a radio star, on camera since he was ten. <em>This is his record.</em></p>
+          <div class="actions">
+            <a class="btn solid" href="#crate">Dig through the films</a>
+            <a class="btn" href="#singles">Hear him sing</a>
+          </div>
+        </div>
+        <div class="turntable">
+          <div class="record" id="record" role="img" aria-label="A vinyl record with Saranga's portrait. Drag to spin it.">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <path id="ringPath" d="M100 100 m-83 0 a83 83 0 1 1 166 0 a83 83 0 1 1 -166 0" fill="none"/>
+              <text><textPath href="#ringPath" textLength="515">SARANGA DISASEKARA ★ SIDE A ★ ACTOR · SINGER · PRESENTER ★</textPath></text>
+            </svg>
+            <img id="face" src="assets/img/portrait.jpg" alt="" draggable="false">
+          </div>
+          <p class="hint">↻ grab the record and spin it</p>
+        </div>
+        <figure class="hero-photo"><img src="assets/img/suit-2.jpg" alt="Saranga in a cream suit"></figure>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div>
+      <span>MOST POPULAR TELEVISION ACTOR ★ 18 FILMS ★ HAARA KOTIYA ★ TAKE CARE ★ MA DENETH ★ ROSA THOL ★ CLARENCE ★ ADARANEEYA THARUWAK ★ </span>
+      <span>MOST POPULAR TELEVISION ACTOR ★ 18 FILMS ★ HAARA KOTIYA ★ TAKE CARE ★ MA DENETH ★ ROSA THOL ★ CLARENCE ★ ADARANEEYA THARUWAK ★ </span>
+    </div></div>
+
+    <!-- ============ LINER NOTES ============ -->
+    <section class="notes" id="notes">
+      <header class="head reveal">
+        <p class="kicker">Liner notes</p>
+        <h2>The story, track by track</h2>
+      </header>
+      <div class="notes-grid">
+        <div class="notes-photo reveal"><img id="trackImg" src="assets/img/portrait.jpg" alt=""></div>
+        <ol class="tracks" id="tracks"></ol>
+      </div>
+      <div class="stats">
+        <div class="reveal"><b data-count="2003">2003</b><span>first cinema role</span></div>
+        <div class="reveal"><b data-count="18">18</b><span>films listed</span></div>
+        <div class="reveal"><b data-count="727" data-suffix="K">727K</b><span>on Instagram, Dec 2026</span></div>
+        <div class="reveal"><b data-count="1.1" data-suffix="M">1.1M</b><span>on Facebook, Dec 2026</span></div>
+      </div>
+    </section>
+
+    <!-- ============ RECORD CRATE: films ============ -->
+    <section class="crate" id="crate">
+      <header class="head reveal">
+        <p class="kicker">Side A · Cinema</p>
+        <h2>Dig through the crate</h2>
+        <p>Pick a sleeve and the record slides out.</p>
+      </header>
+      <div class="crate-grid">
+        <div class="player" aria-live="polite">
+          <div class="sleeve-stage" id="stage">
+            <div class="out-disc" id="outDisc"><span class="label" id="discYear">2026</span></div>
+            <div class="cover" id="cover"></div>
+          </div>
+          <p class="f-year" id="fYear"></p>
+          <h3 id="fTitle"></h3>
+          <p class="f-role" id="fRole"></p>
+          <div class="f-ctrl">
+            <button type="button" id="fPrev" aria-label="Newer film">‹</button>
+            <button type="button" class="btn solid" id="fPlay">▶ Play trailer</button>
+            <button type="button" id="fNext" aria-label="Older film">›</button>
+          </div>
+        </div>
+        <ul class="bin" id="bin"></ul>
+      </div>
+    </section>
+
+    <!-- ============ TV DIAL ============ -->
+    <section class="dial" id="dial">
+      <header class="head reveal">
+        <p class="kicker">On the air · Television</p>
+        <h2>Turn the dial</h2>
+        <p>More than forty television dramas. Drag the needle to tune in.</p>
+      </header>
+      <div class="radio reveal">
+        <div class="screen" id="screen">
+          <p class="freq" id="freq">88.0 FM</p>
+          <h3 id="dTitle">Haara Kotiya</h3>
+          <p id="dRole">as Lara Kumara</p>
+        </div>
+        <div class="scale" id="scale"><div class="needle" id="needle"></div></div>
+        <input type="range" id="tuner" min="0" max="39" value="0" aria-label="Choose a television drama">
+        <div class="presets" id="presets"></div>
+      </div>
+    </section>
+
+    <!-- ============ SINGLES ============ -->
+    <section class="singles" id="singles">
+      <header class="head reveal">
+        <p class="kicker">Side B · Music</p>
+        <h2>The singles</h2>
+        <p>The son of singer Narada Disasekara sings too.</p>
+      </header>
+      <div class="two">
+        <button type="button" class="single reveal" data-video="uXzh3STmrD0" data-title="Ma Deneth">
+          <span class="art"><img src="assets/img/mv-madeneth.jpg" alt="Saranga in the Ma Deneth music video" loading="lazy"><i>▶</i></span>
+          <span class="meta"><strong>Ma Deneth</strong><small>Official video · Hiru TV</small></span>
+        </button>
+        <button type="button" class="single reveal" data-video="GfQbTe9HpjE" data-title="Rosa Thol">
+          <span class="art"><img src="assets/img/mv-rosathol.jpg" alt="Still from the Rosa Thol music video" loading="lazy"><i>▶</i></span>
+          <span class="meta"><strong>Rosa Thol</strong><small>Official video</small></span>
+        </button>
+      </div>
+      <div class="awards">
+        <div class="gold reveal"><div class="gdisc">2011</div><p><b>Most Popular Actor</b>Sumathi Awards</p></div>
+        <div class="gold reveal"><div class="gdisc">2012</div><p><b>Most Popular Actor</b>Raigam Tele'es</p></div>
+        <div class="gold reveal"><div class="gdisc">★</div><p><b>And again, and again</b>Popular-actor wins in later years, including the SLIM-Nielsen People's Awards</p></div>
+      </div>
+    </section>
+
+    <!-- ============ PHOTO WALL: moving columns ============ -->
+    <section class="wall" id="wall">
+      <header class="head reveal">
+        <p class="kicker">The album art</p>
+        <h2>Photos</h2>
+        <p>Tap one to see it large.</p>
+      </header>
+      <div class="columns" id="columns"></div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="book" id="book">
+      <img src="assets/img/suit-1.jpg" alt="Saranga standing against a stone-grey wall" loading="lazy">
+      <div class="reveal">
+        <p class="kicker">Encore</p>
+        <h2>Stay in tune</h2>
+        <ul class="links">
+          <li><a href="https://www.instagram.com/sarangadisasekara/" target="_blank" rel="noopener">Instagram <span>↗</span></a></li>
+          <li><a href="https://www.facebook.com/sarangadisasekaraofficial/" target="_blank" rel="noopener">Facebook <span>↗</span></a></li>
+          <li><a href="https://www.youtube.com/@saranga-dinakshie" target="_blank" rel="noopener">YouTube <span>↗</span></a></li>
+          <li><a href="https://www.imdb.com/name/nm5465033/" target="_blank" rel="noopener">IMDb <span>↗</span></a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Saranga_Disasekara" target="_blank" rel="noopener">Wikipedia <span>↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>SARANGA DISASEKARA</p>
+    <small>Portrait on the record: "Saranga Disasekara New" by ChanakaW, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (cropped). Other photos from Saranga's public Instagram and YouTube channel. Film and music artwork belongs to its producers.</small>
+  </footer>
+
+  <dialog class="box" id="box" aria-label="Viewer">
+    <button type="button" class="box-x" id="boxX" aria-label="Close">✕</button>
+    <div id="boxBody"></div>
+    <div class="box-navs">
+      <button type="button" id="boxPrev" aria-label="Previous photo">‹</button>
+      <button type="button" id="boxNext" aria-label="Next photo">›</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

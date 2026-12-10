@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- a record with a bold S on the label -->
+  <circle cx="32" cy="32" r="31" fill="#15110f" stroke="#f3e8d3" stroke-width="2"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#4a3f36" stroke-width="1.500"/>
+  <circle cx="32" cy="32" r="22" fill="#ee5a2b"/>
+  <path d="M40.500 23.500C36.500 18 23 18.500 23 26C23 33.500 41 30.500 41 38.500C41 46.500 27 47 22.500 41" fill="none" stroke="#fff6e4" stroke-width="7" stroke-linecap="round"/>
+</svg>
